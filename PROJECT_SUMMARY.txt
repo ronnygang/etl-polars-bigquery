@@ -1,0 +1,157 @@
+✅ PROYECTO ETL CON POLARS Y BIGQUERY - COMPLETADO
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📦 ESTRUCTURA DEL PROYECTO
+
+etl-polars-bigquery/
+├── .github/
+│   └── copilot-instructions.md      ✓ Instrucciones del proyecto
+├── src/
+│   ├── etl/
+│   │   ├── __init__.py
+│   │   ├── extractor.py              ✓ Clase APIExtractor
+│   │   ├── transformer.py            ✓ Clase DataTransformer
+│   │   └── loader.py                 ✓ Clase BigQueryLoader
+│   ├── config/
+│   │   ├── __init__.py
+│   │   └── settings.py               ✓ Configuración centralizada
+│   └── utils/
+│       ├── __init__.py
+│       └── logger.py                 ✓ Sistema de logging
+├── tests/
+│   └── test_etl.py                   ✓ Tests unitarios con pytest
+├── main.py                           ✓ Punto de entrada del ETL
+├── examples.py                       ✓ Ejemplos de uso
+├── requirements.txt                  ✓ Dependencias
+├── .env.example                      ✓ Template de configuración
+├── .gitignore                        ✓ Archivos a ignorar
+├── README.md                         ✓ Documentación principal
+└── INSTALL.md                        ✓ Guía de instalación
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔧 COMPONENTES PRINCIPALES
+
+1. APIExtractor
+   • Extrae datos de APIs REST en formato JSON
+   • Soporte para paginación automática
+   • Manejo robusto de errores
+   • Headers personalizables
+
+2. DataTransformer
+   • Transforma datos JSON a DataFrames de Polars
+   • Agrega campo load_datetime automáticamente
+   • Validación de esquema
+   • Chequeos de calidad de datos
+   • Transformaciones personalizadas
+
+3. BigQueryLoader
+   • Carga datos en BigQuery
+   • Soporta modos: append, replace, fail
+   • Carga en lotes para DataFrames grandes
+   • Autenticación con credenciales JSON
+   • Creación automática de datasets
+
+4. Settings (Configuración)
+   • Carga variables de entorno desde .env
+   • Configuración centralizada
+   • Validación de parámetros requeridos
+
+5. Logger
+   • Sistema de logging centralizado
+   • Salida a consola y archivo
+   • Niveles configurables (INFO, DEBUG, WARNING, ERROR)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📋 DEPENDENCIAS INSTALADAS
+
+✓ polars==0.20.3                      - Transformación de datos
+✓ requests==2.31.0                    - Consumo de APIs
+✓ google-cloud-bigquery==3.13.0       - Integración con BigQuery
+✓ python-dotenv==1.0.0                - Gestión de variables de entorno
+✓ pytest==7.4.3                       - Framework de testing
+✓ pytest-cov==4.1.0                   - Cobertura de tests
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🚀 CÓMO COMENZAR
+
+1. Clonar el repositorio:
+   git clone https://github.com/ronnygang/etl-polars-bigquery.git
+   cd etl-polars-bigquery
+
+2. Configurar variables de entorno:
+   cp .env.example .env
+   # Editar .env con tus credenciales
+
+3. Crear ambiente virtual:
+   python -m venv venv
+   source venv/bin/activate  # En Windows: .\venv\Scripts\Activate.ps1
+
+4. Instalar dependencias:
+   pip install -r requirements.txt
+
+5. Ejecutar el pipeline:
+   python main.py
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📝 FLUJO DEL ETL
+
+  ┌─────────────────┐
+  │  EXTRACTION     │  APIExtractor
+  │  (API → JSON)   │  • Obtiene datos de API
+  └────────┬────────┘  • Soporta paginación
+           │
+           ▼
+  ┌─────────────────┐
+  │  TRANSFORMATION │  DataTransformer
+  │  (JSON → DF)    │  • Convierte a Polars
+  │                 │  • Agrega load_datetime
+  └────────┬────────┘  • Validaciones
+           │           • Chequeos de calidad
+           ▼
+  ┌─────────────────┐
+  │  LOADING        │  BigQueryLoader
+  │  (DF → BQ)      │  • Carga en BigQuery
+  └────────┬────────┘  • Soporta modo append/replace
+           │           • Carga en lotes
+           ▼
+     SUCCESS ✓
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✨ CARACTERÍSTICAS
+
+✅ Extracción de APIs REST
+✅ Soporte para paginación
+✅ Transformación con Polars
+✅ Adición automática de load_datetime
+✅ Validación de esquema
+✅ Chequeos de calidad de datos
+✅ Carga en BigQuery
+✅ Manejo robusto de errores
+✅ Logging centralizado
+✅ Tests unitarios
+✅ Configuración desde .env
+✅ Documentación completa
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📞 PRÓXIMOS PASOS
+
+1. Copiar .env.example a .env y configurar credenciales
+2. Descargar archivo credentials.json de Google Cloud
+3. Actualizar URL de la API y otros parámetros
+4. Ejecutar: python main.py
+5. Verificar resultados en BigQuery
+
+═══════════════════════════════════════════════════════════════════════════════
+
+¡Proyecto completado exitosamente! 🎉
+
+Para más información, consulta README.md e INSTALL.md
+
+═══════════════════════════════════════════════════════════════════════════════
